@@ -31,21 +31,25 @@ def checkAmount(checkCount, password):
         missingDetails(password)
         return False
 
-while True:
-    check = 0
-    print("""
+def main():
+    while True:
+        check = 0
+        print("""
 =================================
 === Create and Check Password ===
 =================================
-""")
-    password = input("Enter password: ")
-    if good_pass_cond.is8Digits(password):
-        check += 1
-    if good_pass_cond.hasCapital(password):
-        check += 1
-    if good_pass_cond.specialSym(password):
-        check += 1
-    if good_pass_cond.containsNums(password):
-        check += 1
-    if checkAmount(check, password):
-        break
+    """)
+        password = input("Enter password: ")
+        if good_pass_cond.is8Digits(password):
+            check += 1
+        if good_pass_cond.hasCapital(password):
+            check += 1
+        if good_pass_cond.specialSym(password):
+            check += 1
+        if good_pass_cond.containsNums(password):
+            check += 1
+        if checkAmount(check, password):
+            break
+
+if __name__ == "__main__":
+    main()
