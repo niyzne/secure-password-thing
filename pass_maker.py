@@ -1,7 +1,4 @@
-import random
-# =============================
-# === File Work In progress ===
-# =============================
+import random, good_pass_cond
 
 nums = "0123456789"
 alpha = "abcdefghijklmnopqrstuvwxyz"
@@ -11,13 +8,16 @@ specialChar = "!@#$%^&*"
 def makeRandomPass(length):
     randomList = [nums, alpha, alphaCap, specialChar]
 
-    generatedPass = ""
+    while True:
+        generatedPass = ""
 
-    while len(generatedPass) < length:
-        charType = random.choice(randomList)
-        randomChar = random.choice(charType)
-        generatedPass += randomChar
-    return generatedPass
+        while len(generatedPass) < length:
+            charType = random.choice(randomList)
+            randomChar = random.choice(charType)
+            generatedPass += randomChar
+
+        if good_pass_cond.is8Digits(generatedPass) and good_pass_cond.hasCapital(generatedPass) and good_pass_cond.specialSym(generatedPass) and good_pass_cond.containsNums(generatedPass):
+            return generatedPass
 
 while True:
     print("""
