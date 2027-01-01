@@ -1,3 +1,4 @@
+import random
 # =============================
 # === File Work In progress ===
 # =============================
@@ -8,7 +9,15 @@ alphaCap = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 specialChar = "!@#$%^&*"
 
 def makeRandomPass(length):
-    # print("hello")
+    randomList = [nums, alpha, alphaCap, specialChar]
+
+    generatedPass = ""
+
+    while len(generatedPass) < length:
+        charType = random.choice(randomList)
+        randomChar = random.choice(charType)
+        generatedPass += randomChar
+    return generatedPass
 
 while True:
     print("""
@@ -22,7 +31,8 @@ while True:
         if length < 8:
             print("Password Length Not Enough")
         else:
-            makeRandomPass(length)
+            generatedPassword = makeRandomPass(length)
+            print(f"Your randomly generated password is: {generatedPassword}")
             break
     else:
         print("please enter a integer number")
